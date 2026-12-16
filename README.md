@@ -9,14 +9,15 @@ Portfólio de Arthur Gomes, estudante do 6º semestre de Ciência da Computaçã
 
 ## O que tem no site
 
-- Banner animado com ondas, foto e janelas flutuantes
+- Banner animado com ondas, foto, terminal que digita sozinho e janelas flutuantes
 - Faixas de ferramentas em movimento
-- Projetos com demonstração ao vivo e link para o código
-- Números do GitHub carregados em tempo real pela API pública
+- Projetos com captura de tela da demo ao vivo e link para o código
+- Números do GitHub carregados pela API pública (guardados por 1 hora no navegador)
+- Imagem de pré-visualização para quando o link é compartilhado
 
 ## Tecnologias
 
-React 19 · Vite · CSS puro · GitHub Pages
+React 19 · Vite · CSS puro · Vitest + Testing Library · ESLint · GitHub Pages
 
 ## Rodando localmente
 
@@ -25,16 +26,31 @@ npm install
 npm run dev
 ```
 
-O site abre em `http://localhost:5173/portfolio/`. Para gerar a versão de produção: `npm run build`.
+O site abre em `http://localhost:5173/portfolio/`.
+
+| Comando | O que faz |
+|---|---|
+| `npm test` | roda os testes |
+| `npm run test:coverage` | testes com relatório de cobertura |
+| `npm run lint` | confere o código com o ESLint |
+| `npm run build` | gera a versão de produção em `dist/` |
 
 ## Estrutura
 
 ```
 src/
-  App.jsx      componentes e hooks da página
-  data.js      textos, projetos, ferramentas e links
-  styles.css   estilos
-public/        foto
+  App.jsx        monta a página
+  components/    uma seção por arquivo (Hero, Projects, Tools...)
+  hooks/         números do GitHub e efeitos de rolagem
+  data.js        textos, projetos, ferramentas e links
+  styles.css     estilos e cores (tokens em :root)
+public/
+  icons/         ícones das ferramentas (Simple Icons, CC0)
+  shots/         capturas das demos
+  og.png         imagem de compartilhamento
+  404.html       página de erro
 ```
 
-O deploy é automático: cada push na branch `main` publica o site via GitHub Actions.
+Para adicionar um projeto, basta incluí-lo em `src/data.js`: com `demo` e `shot`, ele ganha o selo "No ar" e a contagem de demos se ajusta sozinha.
+
+O deploy é automático: cada push na branch `main` roda lint, testes e build no GitHub Actions e só publica se tudo passar.
